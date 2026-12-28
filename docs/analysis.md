@@ -15,19 +15,19 @@
 
 **Motor.** The motor turns $N$ times faster than the arm, so its back-EMF is $kN\dot q$. Kirchhoff's voltage law:
 
-$$V = R\,i + L\frac{di}{dt} + kN\dot q$$
+$$V = R\thinspace i + L\frac{di}{dt} + kN\dot q$$
 
-**Reflected inertia.** The rotor's kinetic energy is $\tfrac12 J_{rotor}(N\dot q)^2 = \tfrac12 (N^2 J_{rotor})\,\dot q^2$, so at the joint the rotor feels $N^2$ times heavier. Here $N^2 J_{rotor} = 0.020$ kg·m², against 0.053 for the arm.
+**Reflected inertia.** The rotor's kinetic energy is $\tfrac12 J_{rotor}(N\dot q)^2 = \tfrac12 (N^2 J_{rotor})\thinspace \dot q^2$, so at the joint the rotor feels $N^2$ times heavier. Here $N^2 J_{rotor} = 0.020$ kg·m², against 0.053 for the arm.
 
 **Joint.** The motor torque $ki$ is multiplied by $N$ at the joint:
 
-$$(J_{arm} + N^2 J_{rotor})\,\ddot q = Nk\,i - b\dot q - c\tanh(\dot q/\varepsilon) - G\sin q$$
+$$(J_{arm} + N^2 J_{rotor})\thinspace \ddot q = Nk\thinspace i - b\dot q - c\tanh(\dot q/\varepsilon) - G\sin q$$
 
 ## 2. Can we ignore the inductance?
 
-The current settles in about $L/R = 0.5$ ms. The joint needs about $(J_{arm} + N^2J_{rotor})/(b + N^2k^2/R) = 133$ ms, roughly 270 times longer. Keeping both makes the problem stiff: RK4 would need steps below $2.785\,L/R = 1.4$ ms just to stay stable.
+The current settles in about $L/R = 0.5$ ms. The joint needs about $(J_{arm} + N^2J_{rotor})/(b + N^2k^2/R) = 133$ ms, roughly 270 times longer. Keeping both makes the problem stiff: RK4 would need steps below $2.785\thinspace L/R = 1.4$ ms just to stay stable.
 
-So the hand model drops $L\,di/dt$:
+So the hand model drops $L\thinspace di/dt$:
 
 $$i = \frac{V - kN\dot q}{R}$$
 
@@ -37,7 +37,7 @@ $$i = \frac{V - kN\dot q}{R}$$
 
 Put the current into the joint equation:
 
-$$(J_{arm} + N^2 J_{rotor})\,\ddot q = \frac{Nk}{R}V - \left(b + \frac{N^2k^2}{R}\right)\dot q - c\tanh(\dot q/\varepsilon) - G\sin q$$
+$$(J_{arm} + N^2 J_{rotor})\thinspace \ddot q = \frac{Nk}{R}V - \left(b + \frac{N^2k^2}{R}\right)\dot q - c\tanh(\dot q/\varepsilon) - G\sin q$$
 
 Five unknowns, but the motion depends on only four combinations:
 
