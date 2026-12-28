@@ -13,7 +13,7 @@ from actuator_model.calibrate import calibrate
 from actuator_model.experiment import (ANGLE_NOISE, add_noise, calibration_voltage, real_joint,
                                        times)
 from actuator_model.params import TRUE
-from figstyle import EDGE_LW, FIG_WIDTH, PALETTE, REF_LW, SERIES_LW, TEXT_FS, framed_legend, style_axes
+from figstyle import EDGE_LW, FIG_WIDTH, PALETTE, REF_LW, framed_legend, style_axes
 
 REPO = Path(__file__).resolve().parents[1]
 RESULT_DIR = REPO / "results"
